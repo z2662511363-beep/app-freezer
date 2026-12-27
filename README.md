@@ -70,6 +70,8 @@ JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/android-sdk ./build.sh
 
 ## 更新日志
 
+- v2.7：开源协议改 GPL-3.0（与 KernelSU 一致）；底部导航液态玻璃再优化——玻璃体更透、顶部镜面高光与斜向折射光带加强、高亮泡更透亮
+
 - v2.6：「关于应用」弹窗新增「开源地址」一节，显示本项目 GitHub 网址 https://github.com/z2662511363-beep/app-freezer，点击用浏览器打开、长按复制链接（弹窗内致谢链接同步支持长按复制）
 
 - v2.5：底部导航改 LSPosed 式居中悬浮小胶囊（约屏宽 58%、高 56dp，深色半透明液态玻璃：更透、顶部镜面高光、斜向折射光带、细亮边、底部反光，高亮泡更透亮；效果参考 7kimisu/LSPosed 管理器，原创实现）；修复检查更新 403——请求带 User-Agent/Accept 头，GitHub API 限流时自动走 releases/latest 跳转备用路线解析版本号
@@ -115,4 +117,4 @@ JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/android-sdk ./build.sh
 
 ## 许可证
 
-本项目采用 MIT 许可证，见 [LICENSE](LICENSE)。第三方库遵循其各自许可证。
+本项目采用 GPL-3.0 许可证，见 [LICENSE](LICENSE)。第三方库遵循其各自许可证。
