@@ -70,6 +70,8 @@ JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/android-sdk ./build.sh
 
 ## 更新日志
 
+- v2.8：底部导航照 KernelSU 管理器悬浮液态玻璃参数重调——玻璃体填充加实、描边与高光大幅调淡、选中胶囊近乎隐形（原生 View 无背景模糊，以参数模拟）
+
 - v2.7：开源协议改 GPL-3.0（与 KernelSU 一致）；底部导航液态玻璃再优化——玻璃体更透、顶部镜面高光与斜向折射光带加强、高亮泡更透亮
 
 - v2.6：「关于应用」弹窗新增「开源地址」一节，显示本项目 GitHub 网址 https://github.com/z2662511363-beep/app-freezer，点击用浏览器打开、长按复制链接（弹窗内致谢链接同步支持长按复制）
