@@ -93,7 +93,10 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_IMAGE = 1003;
     private static final int REQ_SHIZUKU = 1001;
     private static final int CAT_THIRD = 0, CAT_SYSTEM = 1, CAT_ALL = 2, CAT_FROZEN = 3;
-    private static final String CURRENT_VERSION = "2.5";
+    private static final String CURRENT_VERSION = "2.6";
+    /** 本项目开源地址 */
+    private static final String OPEN_SOURCE_URL =
+            "https://github.com/z2662511363-beep/app-freezer";
     /** 开发者抖音主页链接 */
     private static final String DOUYIN_URL = "https://v.douyin.com/nryir9xCmro/";
     /**
@@ -1797,6 +1800,14 @@ public class MainActivity extends Activity {
         intro.setTextSize(14); intro.setLineSpacing(0, 1.35f);
         intro.setTextColor(Color.argb(235, 235, 235, 242));
         body.addView(intro);
+        TextView sourceTitle = new TextView(this);
+        sourceTitle.setText("开源地址");
+        sourceTitle.setTextSize(15);
+        sourceTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        sourceTitle.setTextColor(Color.WHITE);
+        sourceTitle.setPadding(0, dp(16), 0, dp(6));
+        body.addView(sourceTitle);
+        body.addView(makeAboutLink("• GitHub：" + OPEN_SOURCE_URL, OPEN_SOURCE_URL));
         TextView thanks = new TextView(this);
         thanks.setText("感谢开源贡献");
         thanks.setTextSize(15);
@@ -1811,16 +1822,8 @@ public class MainActivity extends Activity {
                         "https://github.com/RikkaApps/Shizuku"},
         };
         for (final String[] link : links) {
-            TextView item = new TextView(this);
-            item.setText("• " + link[0] + "：" + link[1] + "\n  " + link[2]);
-            item.setTextSize(13); item.setLineSpacing(0, 1.3f);
-            item.setTextColor(Color.argb(225, 190, 215, 255));
-            item.setPadding(0, dp(5), 0, dp(5));
-            item.setClickable(true); item.setFocusable(true);
-            item.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { openUrl(link[2]); }
-            });
-            body.addView(item);
+            body.addView(makeAboutLink(
+                    "• " + link[0] + "：" + link[1] + "\n  " + link[2], link[2]));
         }
         scroll.addView(body);
         card.addView(scroll, new LinearLayout.LayoutParams(
@@ -1861,7 +1864,31 @@ public class MainActivity extends Activity {
         }
         dialog.show();
     }
-    /** 用浏览器打开链接（关于弹窗致谢链接） */
+    /** 关于弹窗链接行：点击用浏览器打开，长按复制链接 */
+    private TextView makeAboutLink(String text, final String url) {
+        TextView item = new TextView(this);
+        item.setText(text);
+        item.setTextSize(13); item.setLineSpacing(0, 1.3f);
+        item.setTextColor(Color.argb(225, 190, 215, 255));
+        item.setPadding(0, dp(5), 0, dp(5));
+        item.setClickable(true); item.setFocusable(true);
+        item.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openUrl(url); }
+        });
+        item.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                ClipboardManager cm = (ClipboardManager)
+                        getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("url", url));
+                Toast.makeText(MainActivity.this, "链接已复制",
+                        Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        });
+        return item;
+    }
+
+    /** 用浏览器打开链接（关于弹窗链接） */
     private void openUrl(String url) {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
