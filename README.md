@@ -70,6 +70,8 @@ JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/android-sdk ./build.sh
 
 ## 更新日志
 
+- v2.6：「关于应用」弹窗新增「开源地址」一节，显示本项目 GitHub 网址 https://github.com/z2662511363-beep/app-freezer，点击用浏览器打开、长按复制链接（弹窗内致谢链接同步支持长按复制）
+
 - v2.5：底部导航改 LSPosed 式居中悬浮小胶囊（约屏宽 58%、高 56dp，深色半透明液态玻璃：更透、顶部镜面高光、斜向折射光带、细亮边、底部反光，高亮泡更透亮；效果参考 7kimisu/LSPosed 管理器，原创实现）；修复检查更新 403——请求带 User-Agent/Accept 头，GitHub API 限流时自动走 releases/latest 跳转备用路线解析版本号
 
 - v2.4：新增「关于应用」底部弹窗（关于页入口或点版本号弹出）——大圆角深色玻璃卡片，含应用介绍、感谢开源贡献列表（7kimisu 飘落动画参考、Shizuku API 库，链接可点跳转）、取消/知道了双按钮；内容为本项目自有文案（作者泪郁、Root/Shizuku 双通道、MIT 协议）
