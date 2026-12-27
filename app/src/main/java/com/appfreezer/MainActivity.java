@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_IMAGE = 1003;
     private static final int REQ_SHIZUKU = 1001;
     private static final int CAT_THIRD = 0, CAT_SYSTEM = 1, CAT_ALL = 2, CAT_FROZEN = 3;
-    private static final String CURRENT_VERSION = "2.8";
+    private static final String CURRENT_VERSION = "2.9";
     /** 本项目开源地址 */
     private static final String OPEN_SOURCE_URL =
             "https://github.com/z2662511363-beep/app-freezer";
@@ -1278,9 +1278,9 @@ public class MainActivity extends Activity {
     private Drawable navGlass() {
         // 玻璃体：上浅、中透、下微亮（底部折射回光），整体更通透
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(96, 42, 42, 52),
-                          Color.argb(88, 36, 36, 44),
-                          Color.argb(92, 40, 40, 48)});
+                new int[]{Color.argb(52, 120, 120, 140),
+                          Color.argb(26, 60, 60, 75),
+                          Color.argb(44, 100, 100, 120)});
         body.setCornerRadius(dp(28));
         // 顶部内阴影：高光条下方一道暗带，做出玻璃厚度
         GradientDrawable innerShadow = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
@@ -1288,32 +1288,32 @@ public class MainActivity extends Activity {
         innerShadow.setCornerRadius(dp(28));
         // 顶部强高光条：上沿最亮、向下快速衰减，只占上部
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(70, 255, 255, 255),
-                          Color.argb(25, 255, 255, 255),
+                new int[]{Color.argb(230, 255, 255, 255),
+                          Color.argb(90, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         hi.setCornerRadius(dp(28));
         // 底部微反光：下沿一道柔光，模拟桌面反射
         GradientDrawable refl = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(0, 255, 255, 255),
-                          Color.argb(12, 255, 255, 255),
-                          Color.argb(40, 255, 255, 255)});
+                          Color.argb(120, 255, 255, 255),
+                          Color.argb(110, 255, 255, 255)});
         refl.setCornerRadius(dp(28));
         // 斜向镜面光泽：左上到右下的折射光带
         GradientDrawable sheen = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.argb(28, 255, 255, 255),
+                new int[]{Color.argb(80, 255, 255, 255),
                           Color.argb(0, 255, 255, 255),
-                          Color.argb(14, 255, 255, 255),
+                          Color.argb(40, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         sheen.setCornerRadius(dp(28));
         // 边缘亮边：外圈强亮边 + 内圈弱亮边，玻璃切边感
         GradientDrawable edgeOuter = new GradientDrawable();
         edgeOuter.setColor(Color.TRANSPARENT);
         edgeOuter.setCornerRadius(dp(28));
-        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(56, 250, 250, 255));
+        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(200, 250, 250, 255));
         GradientDrawable edgeInner = new GradientDrawable();
         edgeInner.setColor(Color.TRANSPARENT);
         edgeInner.setCornerRadius(dp(27));
-        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(24, 255, 255, 255));
+        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(90, 255, 255, 255));
         LayerDrawable layer = new LayerDrawable(
                 new Drawable[]{body, innerShadow, hi, refl, sheen, edgeOuter, edgeInner});
         layer.setLayerInset(1, dp(2), dp(3), dp(2), dp(30));  // 内阴影在高光条下方
@@ -1325,23 +1325,23 @@ public class MainActivity extends Activity {
     /** 高亮胶囊液态玻璃泡：半透明亮色玻璃体 + 顶部强高光 + 底部反光 + 双层亮边 */
     private Drawable navBubble() {
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(30, 255, 255, 255),
-                          Color.argb(24, 255, 255, 255),
-                          Color.argb(28, 255, 255, 255)});
+                new int[]{Color.argb(110, 245, 245, 255),
+                          Color.argb(64, 210, 210, 228),
+                          Color.argb(92, 235, 235, 250)});
         body.setCornerRadius(dp(23));
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(60, 255, 255, 255),
-                          Color.argb(20, 255, 255, 255),
+                new int[]{Color.argb(255, 255, 255, 255),
+                          Color.argb(110, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         hi.setCornerRadius(dp(23));
         GradientDrawable refl = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(0, 255, 255, 255),
-                          Color.argb(36, 255, 255, 255)});
+                          Color.argb(150, 255, 255, 255)});
         refl.setCornerRadius(dp(23));
         GradientDrawable edgeOuter = new GradientDrawable();
         edgeOuter.setColor(Color.TRANSPARENT);
         edgeOuter.setCornerRadius(dp(23));
-        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(48, 255, 255, 255));
+        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(230, 255, 255, 255));
         GradientDrawable edgeInner = new GradientDrawable();
         edgeInner.setColor(Color.TRANSPARENT);
         edgeInner.setCornerRadius(dp(22));
