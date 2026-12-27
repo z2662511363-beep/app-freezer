@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_IMAGE = 1003;
     private static final int REQ_SHIZUKU = 1001;
     private static final int CAT_THIRD = 0, CAT_SYSTEM = 1, CAT_ALL = 2, CAT_FROZEN = 3;
-    private static final String CURRENT_VERSION = "2.4";
+    private static final String CURRENT_VERSION = "2.5";
     /** 开发者抖音主页链接 */
     private static final String DOUYIN_URL = "https://v.douyin.com/nryir9xCmro/";
     /**
@@ -497,7 +497,7 @@ public class MainActivity extends Activity {
 
         statusText = new TextView(this);
         statusText.setText("正在加载应用列表…"); statusText.setTextSize(13);
-        statusText.setTextColor(Color.argb(220, 255, 255, 255));
+        statusText.setTextColor(Color.argb(255, 255, 255, 255));
         statusText.setPadding(0, dp(4), 0, dp(10));
         homePage.addView(statusText);
 
@@ -628,10 +628,10 @@ public class MainActivity extends Activity {
             tabView.setClickable(true);
             tabView.setFocusable(true);
             navIcons[i] = new TextView(this);
-            navIcons[i].setText(navItems[i][0]); navIcons[i].setTextSize(18);
+            navIcons[i].setText(navItems[i][0]); navIcons[i].setTextSize(16);
             navIcons[i].setGravity(Gravity.CENTER);
             navLabels[i] = new TextView(this);
-            navLabels[i].setText(navItems[i][1]); navLabels[i].setTextSize(11);
+            navLabels[i].setText(navItems[i][1]); navLabels[i].setTextSize(10);
             navLabels[i].setGravity(Gravity.CENTER);
             // 玻璃更通透后给图标文字加柔和阴影，保证可读
             navIcons[i].setShadowLayer(dp(2), 0, dp(1), Color.argb(160, 0, 0, 0));
@@ -659,9 +659,12 @@ public class MainActivity extends Activity {
                     int ol, int ot, int orr, int ob) { layoutNavHighlight(navBar); }
         });
         updateNavColors();
-        LinearLayout.LayoutParams navParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(56));
+        // LSPosed 式居中悬浮小胶囊：约屏宽 58%、高 56dp
+        int navW = Math.round(getResources().getDisplayMetrics().widthPixels * 0.58f);
+        LinearLayout.LayoutParams navParams = new LinearLayout.LayoutParams(navW, dp(56));
+        navParams.gravity = Gravity.CENTER_HORIZONTAL;
         navParams.topMargin = dp(10);
+        navParams.bottomMargin = dp(6);
         root.addView(navBar, navParams);
 
         setContentView(frame);
@@ -1272,9 +1275,9 @@ public class MainActivity extends Activity {
     private Drawable navGlass() {
         // 玻璃体：上浅、中透、下微亮（底部折射回光），整体更通透
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(52, 70, 70, 84),
-                          Color.argb(30, 34, 34, 42),
-                          Color.argb(44, 58, 58, 70)});
+                new int[]{Color.argb(34, 88, 88, 104),
+                          Color.argb(15, 40, 40, 50),
+                          Color.argb(27, 72, 72, 86)});
         body.setCornerRadius(dp(28));
         // 顶部内阴影：高光条下方一道暗带，做出玻璃厚度
         GradientDrawable innerShadow = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
@@ -1282,48 +1285,55 @@ public class MainActivity extends Activity {
         innerShadow.setCornerRadius(dp(28));
         // 顶部强高光条：上沿最亮、向下快速衰减，只占上部
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(128, 255, 255, 255),
-                          Color.argb(46, 255, 255, 255),
+                new int[]{Color.argb(195, 255, 255, 255),
+                          Color.argb(72, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         hi.setCornerRadius(dp(28));
         // 底部微反光：下沿一道柔光，模拟桌面反射
         GradientDrawable refl = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(0, 255, 255, 255),
-                          Color.argb(20, 255, 255, 255),
-                          Color.argb(64, 255, 255, 255)});
+                          Color.argb(34, 255, 255, 255),
+                          Color.argb(118, 255, 255, 255)});
         refl.setCornerRadius(dp(28));
+        // 斜向镜面光泽：左上到右下的折射光带
+        GradientDrawable sheen = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Color.argb(56, 255, 255, 255),
+                          Color.argb(0, 255, 255, 255),
+                          Color.argb(26, 255, 255, 255),
+                          Color.argb(0, 255, 255, 255)});
+        sheen.setCornerRadius(dp(28));
         // 边缘亮边：外圈强亮边 + 内圈弱亮边，玻璃切边感
         GradientDrawable edgeOuter = new GradientDrawable();
         edgeOuter.setColor(Color.TRANSPARENT);
         edgeOuter.setCornerRadius(dp(28));
-        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(185, 245, 245, 252));
+        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(240, 250, 250, 255));
         GradientDrawable edgeInner = new GradientDrawable();
         edgeInner.setColor(Color.TRANSPARENT);
         edgeInner.setCornerRadius(dp(27));
-        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(66, 255, 255, 255));
+        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(110, 255, 255, 255));
         LayerDrawable layer = new LayerDrawable(
-                new Drawable[]{body, innerShadow, hi, refl, edgeOuter, edgeInner});
+                new Drawable[]{body, innerShadow, hi, refl, sheen, edgeOuter, edgeInner});
         layer.setLayerInset(1, dp(2), dp(3), dp(2), dp(30));  // 内阴影在高光条下方
         layer.setLayerInset(2, dp(2), dp(1), dp(2), dp(30));  // 高光条只在顶部
         layer.setLayerInset(3, dp(2), dp(34), dp(2), dp(1));  // 反光只在底部
-        layer.setLayerInset(5, dp(1), dp(1), dp(1), dp(1));   // 内亮边内缩 1dp
+        layer.setLayerInset(6, dp(1), dp(1), dp(1), dp(1));   // 内亮边内缩 1dp
         return layer;
     }
     /** 高亮胶囊液态玻璃泡：半透明亮色玻璃体 + 顶部强高光 + 底部反光 + 双层亮边 */
     private Drawable navBubble() {
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(118, 215, 215, 226),
-                          Color.argb(76, 168, 168, 182),
-                          Color.argb(96, 196, 196, 210)});
+                new int[]{Color.argb(86, 228, 228, 240),
+                          Color.argb(46, 185, 185, 200),
+                          Color.argb(68, 212, 212, 228)});
         body.setCornerRadius(dp(23));
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(170, 255, 255, 255),
-                          Color.argb(60, 255, 255, 255),
+                new int[]{Color.argb(225, 255, 255, 255),
+                          Color.argb(88, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         hi.setCornerRadius(dp(23));
         GradientDrawable refl = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(0, 255, 255, 255),
-                          Color.argb(84, 255, 255, 255)});
+                          Color.argb(138, 255, 255, 255)});
         refl.setCornerRadius(dp(23));
         GradientDrawable edgeOuter = new GradientDrawable();
         edgeOuter.setColor(Color.TRANSPARENT);
@@ -1332,7 +1342,7 @@ public class MainActivity extends Activity {
         GradientDrawable edgeInner = new GradientDrawable();
         edgeInner.setColor(Color.TRANSPARENT);
         edgeInner.setCornerRadius(dp(22));
-        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(90, 255, 255, 255));
+        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(140, 255, 255, 255));
         LayerDrawable layer = new LayerDrawable(
                 new Drawable[]{body, hi, refl, edgeOuter, edgeInner});
         layer.setLayerInset(1, dp(2), dp(1), dp(2), dp(24));
@@ -1879,7 +1889,39 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 检查更新：后台请求 GitHub Releases API，失败如实提示，不假装最新 */
+    /** 备用检查路线：GET github.com/.../releases/latest 不跟随跳转，
+     *  从 Location 头解析最新 tag。返回 {tag, release页URL}，失败返回 null */
+    private String[] fetchLatestTagFallback() {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(
+                    "https://github.com/z2662511363-beep/app-freezer/releases/latest")
+                    .openConnection();
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(8000);
+            c.setInstanceFollowRedirects(false);
+            c.setRequestProperty("User-Agent", "AppFreezer/" + CURRENT_VERSION);
+            int code = c.getResponseCode();
+            String loc = c.getHeaderField("Location");
+            if ((code == 301 || code == 302 || code == 307 || code == 308)
+                    && loc != null) {
+                int i = loc.lastIndexOf("/tag/");
+                if (i >= 0 && i + 5 < loc.length()) {
+                    String tag = loc.substring(i + 5);
+                    int q = tag.indexOf('?');
+                    if (q >= 0) tag = tag.substring(0, q);
+                    return new String[]{tag, loc};
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (c != null) c.disconnect();
+        }
+        return null;
+    }
+
+    /** 检查更新：后台请求 GitHub Releases API（带 User-Agent/Accept 头），
+     *  API 限流 403 时走跳转备用路线；都失败如实提示，不假装最新 */
     private void checkUpdate(final Button btn) {
         btn.setEnabled(false);
         btn.setText("正在检查更新…");
@@ -1896,8 +1938,16 @@ public class MainActivity extends Activity {
                     conn.setRequestProperty("User-Agent", "AppFreezer/" + CURRENT_VERSION);
                     int code = conn.getResponseCode();
                     if (code != 200) {
-                        error = "服务器返回 " + code
-                                + (code == 404 ? "（仓库不存在或还没发布版本）" : "");
+                        // API 限流（403 等）时走备用路线：不走 API，
+                        // 请求 releases/latest 的跳转地址，从 Location 解析版本号
+                        String[] fb = fetchLatestTagFallback();
+                        if (fb != null) {
+                            tag = fb[0];
+                            downloadUrl = fb[1];
+                        } else {
+                            error = "服务器返回 " + code
+                                    + (code == 404 ? "（仓库不存在或还没发布版本）" : "");
+                        }
                     } else {
                         BufferedReader reader = new BufferedReader(new InputStreamReader(
                                 conn.getInputStream(), "UTF-8"));
@@ -1933,8 +1983,7 @@ public class MainActivity extends Activity {
                             new AlertDialog.Builder(MainActivity.this)
                                     .setTitle("检查更新失败")
                                     .setMessage(errF + "\n\n当前版本 v" + CURRENT_VERSION
-                                            + "。项目发布到 GitHub 并配置好更新地址后，"
-                                            + "这里就能查到新版。")
+                                            + "。请检查网络（GitHub 需要代理）后重试。")
                                     .setPositiveButton("知道了", null).show();
                             return;
                         }
