@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_IMAGE = 1003;
     private static final int REQ_SHIZUKU = 1001;
     private static final int CAT_THIRD = 0, CAT_SYSTEM = 1, CAT_ALL = 2, CAT_FROZEN = 3;
-    private static final String CURRENT_VERSION = "2.6";
+    private static final String CURRENT_VERSION = "2.7";
     /** 本项目开源地址 */
     private static final String OPEN_SOURCE_URL =
             "https://github.com/z2662511363-beep/app-freezer";
@@ -1278,9 +1278,9 @@ public class MainActivity extends Activity {
     private Drawable navGlass() {
         // 玻璃体：上浅、中透、下微亮（底部折射回光），整体更通透
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(34, 88, 88, 104),
-                          Color.argb(15, 40, 40, 50),
-                          Color.argb(27, 72, 72, 86)});
+                new int[]{Color.argb(22, 110, 110, 130),
+                          Color.argb(8, 40, 40, 50),
+                          Color.argb(18, 90, 90, 110)});
         body.setCornerRadius(dp(28));
         // 顶部内阴影：高光条下方一道暗带，做出玻璃厚度
         GradientDrawable innerShadow = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
@@ -1288,8 +1288,8 @@ public class MainActivity extends Activity {
         innerShadow.setCornerRadius(dp(28));
         // 顶部强高光条：上沿最亮、向下快速衰减，只占上部
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(195, 255, 255, 255),
-                          Color.argb(72, 255, 255, 255),
+                new int[]{Color.argb(255, 255, 255, 255),
+                          Color.argb(110, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         hi.setCornerRadius(dp(28));
         // 底部微反光：下沿一道柔光，模拟桌面反射
@@ -1300,9 +1300,9 @@ public class MainActivity extends Activity {
         refl.setCornerRadius(dp(28));
         // 斜向镜面光泽：左上到右下的折射光带
         GradientDrawable sheen = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.argb(56, 255, 255, 255),
+                new int[]{Color.argb(90, 255, 255, 255),
                           Color.argb(0, 255, 255, 255),
-                          Color.argb(26, 255, 255, 255),
+                          Color.argb(50, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
         sheen.setCornerRadius(dp(28));
         // 边缘亮边：外圈强亮边 + 内圈弱亮边，玻璃切边感
@@ -1325,9 +1325,9 @@ public class MainActivity extends Activity {
     /** 高亮胶囊液态玻璃泡：半透明亮色玻璃体 + 顶部强高光 + 底部反光 + 双层亮边 */
     private Drawable navBubble() {
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(86, 228, 228, 240),
-                          Color.argb(46, 185, 185, 200),
-                          Color.argb(68, 212, 212, 228)});
+                new int[]{Color.argb(64, 240, 240, 252),
+                          Color.argb(30, 200, 200, 218),
+                          Color.argb(52, 228, 228, 244)});
         body.setCornerRadius(dp(23));
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(225, 255, 255, 255),
@@ -1678,7 +1678,7 @@ public class MainActivity extends Activity {
         String[][] rows = {
                 {"作者", "泪郁"},
                 {"版本号", CURRENT_VERSION},
-                {"开源协议", "MIT"},
+                {"开源协议", "GPL-3.0"},
                 {"项目说明", "开源安卓应用冻结工具，支持 Shizuku（免 root）与 root 两种通道，"
                         + "冻结后应用不能运行和自启，数据保留，随时可解冻。"},
         };
@@ -1796,7 +1796,7 @@ public class MainActivity extends Activity {
                 + "它就不能运行、自启和推送，数据原样保留，想用时随时解冻。"
                 + "支持 Root 与 Shizuku 两种通道，没 root 的手机开 Shizuku 也能用；"
                 + "界面是黑灰液态玻璃，带雪花与巨魔飘落动画。"
-                + "本项目以 MIT 协议开源。");
+                + "本项目以 GPL-3.0 协议开源。");
         intro.setTextSize(14); intro.setLineSpacing(0, 1.35f);
         intro.setTextColor(Color.argb(235, 235, 235, 242));
         body.addView(intro);
