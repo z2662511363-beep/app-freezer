@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_IMAGE = 1003;
     private static final int REQ_SHIZUKU = 1001;
     private static final int CAT_THIRD = 0, CAT_SYSTEM = 1, CAT_ALL = 2, CAT_FROZEN = 3;
-    private static final String CURRENT_VERSION = "2.9";
+    private static final String CURRENT_VERSION = "3.1";
     /** 本项目开源地址 */
     private static final String OPEN_SOURCE_URL =
             "https://github.com/z2662511363-beep/app-freezer";
@@ -457,12 +457,16 @@ public class MainActivity extends Activity {
             prefs.edit().putInt("snow_mode", 5).putBoolean("snow_v17_default", true).apply();
 
         FrameLayout frame = new FrameLayout(this);
+        frame.setClipChildren(false);
+        frame.setClipToPadding(false);
         frame.setBackground(pageBackground());
         snow = new SnowView(this);
         frame.addView(snow, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         LinearLayout root = new LinearLayout(this);
+        root.setClipChildren(false);
+        root.setClipToPadding(false);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(16), dp(20), dp(16), dp(14));
         frame.addView(root, new FrameLayout.LayoutParams(
@@ -603,6 +607,8 @@ public class MainActivity extends Activity {
 
         // 底部导航栏：酷安式悬浮圆角胶囊栏（黑灰液态玻璃），选中胶囊高亮可手指拖动滑动
         final FrameLayout navBar = new FrameLayout(this);
+        navBar.setClipChildren(false);
+        navBar.setClipToPadding(false);
         navBarRef = navBar;
         navBar.setBackground(navGlass());
         if (Build.VERSION.SDK_INT >= 21) {
@@ -617,7 +623,6 @@ public class MainActivity extends Activity {
         // 高亮胶囊（在页签下层滑动）
         navHighlight = new View(this);
         navHighlight.setBackground(navBubble());
-        if (Build.VERSION.SDK_INT >= 21) navHighlight.setElevation(dp(4));
         navBar.addView(navHighlight, new FrameLayout.LayoutParams(dp(10), dp(46)));
         // 页签层：图标在上、文字在下
         LinearLayout navTabs = new LinearLayout(this);
@@ -1278,79 +1283,89 @@ public class MainActivity extends Activity {
     private Drawable navGlass() {
         // 玻璃体：上浅、中透、下微亮（底部折射回光），整体更通透
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(52, 120, 120, 140),
-                          Color.argb(26, 60, 60, 75),
-                          Color.argb(44, 100, 100, 120)});
+                new int[]{Color.argb(128, 38, 38, 46),
+                          Color.argb(116, 30, 30, 38),
+                          Color.argb(122, 36, 36, 44)});
         body.setCornerRadius(dp(28));
         // 顶部内阴影：高光条下方一道暗带，做出玻璃厚度
         GradientDrawable innerShadow = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(0, 0, 0, 0), Color.argb(46, 0, 0, 0), Color.argb(0, 0, 0, 0)});
-        innerShadow.setCornerRadius(dp(28));
+                new int[]{Color.argb(0, 0, 0, 0), Color.argb(46, 0, 0, 0),
+                          Color.argb(0, 0, 0, 0), Color.argb(0, 0, 0, 0)});
+        innerShadow.setCornerRadius(dp(27));
         // 顶部强高光条：上沿最亮、向下快速衰减，只占上部
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(230, 255, 255, 255),
-                          Color.argb(90, 255, 255, 255),
+                new int[]{Color.argb(120, 255, 255, 255),
+                          Color.argb(44, 255, 255, 255),
+                          Color.argb(0, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
-        hi.setCornerRadius(dp(28));
+        hi.setCornerRadius(dp(27));
         // 底部微反光：下沿一道柔光，模拟桌面反射
         GradientDrawable refl = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(0, 255, 255, 255),
-                          Color.argb(120, 255, 255, 255),
-                          Color.argb(110, 255, 255, 255)});
-        refl.setCornerRadius(dp(28));
+                          Color.argb(0, 255, 255, 255),
+                          Color.argb(36, 255, 255, 255),
+                          Color.argb(52, 255, 255, 255)});
+        refl.setCornerRadius(dp(27));
         // 斜向镜面光泽：左上到右下的折射光带
         GradientDrawable sheen = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.argb(80, 255, 255, 255),
+                new int[]{Color.argb(34, 255, 255, 255),
                           Color.argb(0, 255, 255, 255),
-                          Color.argb(40, 255, 255, 255),
+                          Color.argb(16, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
-        sheen.setCornerRadius(dp(28));
+        sheen.setCornerRadius(dp(27));
         // 边缘亮边：外圈强亮边 + 内圈弱亮边，玻璃切边感
         GradientDrawable edgeOuter = new GradientDrawable();
         edgeOuter.setColor(Color.TRANSPARENT);
-        edgeOuter.setCornerRadius(dp(28));
-        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(200, 250, 250, 255));
+        edgeOuter.setCornerRadius(dp(27));
+        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(96, 250, 250, 255));
         GradientDrawable edgeInner = new GradientDrawable();
         edgeInner.setColor(Color.TRANSPARENT);
-        edgeInner.setCornerRadius(dp(27));
-        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(90, 255, 255, 255));
+        edgeInner.setCornerRadius(dp(26));
+        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(36, 255, 255, 255));
         LayerDrawable layer = new LayerDrawable(
                 new Drawable[]{body, innerShadow, hi, refl, sheen, edgeOuter, edgeInner});
-        layer.setLayerInset(1, dp(2), dp(3), dp(2), dp(30));  // 内阴影在高光条下方
-        layer.setLayerInset(2, dp(2), dp(1), dp(2), dp(30));  // 高光条只在顶部
-        layer.setLayerInset(3, dp(2), dp(34), dp(2), dp(1));  // 反光只在底部
-        layer.setLayerInset(6, dp(1), dp(1), dp(1), dp(1));   // 内亮边内缩 1dp
+        // 各层整幅贴合胶囊轮廓（内缩 1dp），描边完整不被视图边界裁掉一半
+        layer.setLayerInset(1, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(2, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(3, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(4, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(5, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(6, dp(2), dp(2), dp(2), dp(2));
         return layer;
     }
     /** 高亮胶囊液态玻璃泡：半透明亮色玻璃体 + 顶部强高光 + 底部反光 + 双层亮边 */
     private Drawable navBubble() {
         GradientDrawable body = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(110, 245, 245, 255),
-                          Color.argb(64, 210, 210, 228),
-                          Color.argb(92, 235, 235, 250)});
+                new int[]{Color.argb(74, 240, 240, 250),
+                          Color.argb(52, 215, 215, 230),
+                          Color.argb(64, 232, 232, 244)});
         body.setCornerRadius(dp(23));
         GradientDrawable hi = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Color.argb(255, 255, 255, 255),
-                          Color.argb(110, 255, 255, 255),
+                new int[]{Color.argb(150, 255, 255, 255),
+                          Color.argb(56, 255, 255, 255),
+                          Color.argb(0, 255, 255, 255),
                           Color.argb(0, 255, 255, 255)});
-        hi.setCornerRadius(dp(23));
+        hi.setCornerRadius(dp(22));
         GradientDrawable refl = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Color.argb(0, 255, 255, 255),
-                          Color.argb(150, 255, 255, 255)});
-        refl.setCornerRadius(dp(23));
+                          Color.argb(0, 255, 255, 255),
+                          Color.argb(0, 255, 255, 255),
+                          Color.argb(64, 255, 255, 255)});
+        refl.setCornerRadius(dp(22));
         GradientDrawable edgeOuter = new GradientDrawable();
         edgeOuter.setColor(Color.TRANSPARENT);
-        edgeOuter.setCornerRadius(dp(23));
-        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(230, 255, 255, 255));
+        edgeOuter.setCornerRadius(dp(22));
+        edgeOuter.setStroke(Math.max(1, dp(1)), Color.argb(140, 255, 255, 255));
         GradientDrawable edgeInner = new GradientDrawable();
         edgeInner.setColor(Color.TRANSPARENT);
-        edgeInner.setCornerRadius(dp(22));
-        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(20, 255, 255, 255));
+        edgeInner.setCornerRadius(dp(21));
+        edgeInner.setStroke(Math.max(1, dp(1)), Color.argb(44, 255, 255, 255));
         LayerDrawable layer = new LayerDrawable(
                 new Drawable[]{body, hi, refl, edgeOuter, edgeInner});
-        layer.setLayerInset(1, dp(2), dp(1), dp(2), dp(24));
-        layer.setLayerInset(2, dp(2), dp(28), dp(2), dp(1));
-        layer.setLayerInset(4, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(1, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(2, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(3, dp(1), dp(1), dp(1), dp(1));
+        layer.setLayerInset(4, dp(2), dp(2), dp(2), dp(2));
         return layer;
     }
     /** 高亮胶囊尺寸/位置：占导航栏内宽一半，随 navPos 滑动；滑动中弹性拉伸、纵向微挤压 */
@@ -1359,11 +1374,15 @@ public class MainActivity extends Activity {
         if (innerW <= 0 || navHighlight == null) return;
         int tabW = innerW / 3;
         // 弹性拉伸：宽度最多 +22%，以移动中心为锚；纵向挤压最多 -8%
-        int w = Math.round(tabW * (1f + 0.22f * navStretch));
+        int w = Math.round(dp(48) * (1f + 0.22f * navStretch));
         ViewGroup.LayoutParams p = navHighlight.getLayoutParams();
         if (p.width != w) { p.width = w; navHighlight.setLayoutParams(p); }
         float centerX = dp(5) + navPos * tabW + tabW / 2f;
-        navHighlight.setX(centerX - w / 2f);
+        float x = centerX - w / 2f;
+        float maxX = navBar.getWidth() - dp(5) - w;
+        if (x < dp(5)) x = dp(5);
+        if (x > maxX) x = maxX;
+        navHighlight.setX(x);
         navHighlight.setY(dp(5));
         navHighlight.setScaleY(1f - 0.08f * navStretch);
     }
