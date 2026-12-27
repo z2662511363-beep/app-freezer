@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_IMAGE = 1003;
     private static final int REQ_SHIZUKU = 1001;
     private static final int CAT_THIRD = 0, CAT_SYSTEM = 1, CAT_ALL = 2, CAT_FROZEN = 3;
-    private static final String CURRENT_VERSION = "3.1";
+    private static final String CURRENT_VERSION = "3.2";
     /** 本项目开源地址 */
     private static final String OPEN_SOURCE_URL =
             "https://github.com/z2662511363-beep/app-freezer";
@@ -1744,13 +1744,10 @@ public class MainActivity extends Activity {
         douyinCard.setPadding(dp(16), dp(12), dp(16), dp(12));
         douyinCard.setClickable(true);
         douyinCard.setFocusable(true);
-        TextView dk = new TextView(this);
-        dk.setText("开发者抖音"); dk.setTextSize(13);
-        dk.setTextColor(Color.argb(200, 200, 200, 208)); douyinCard.addView(dk);
         TextView dv = new TextView(this);
-        dv.setText("🎵 点击打开抖音主页（长按复制链接）"); dv.setTextSize(16);
+        dv.setText(DOUYIN_URL); dv.setTextSize(16);
         dv.setTextColor(Color.WHITE);
-        dv.setPadding(0, dp(4), 0, 0); douyinCard.addView(dv);
+        douyinCard.addView(dv);
         douyinCard.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openDouyin(); }
         });
